@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI时代的职场生存图鉴 - 数据分析报告</title>
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --main-blue: #164096;
+            --light-blue: #e6effc;
+            --gray-dark: #263238;
+            --gray-mid: #546e7a;
+            --gray-light: #eceff1;
+            --bg-page: #f5f7fa;
+            --bg-card: #ffffff;
+            --bg-chart: #fafcff;
+            --border: #d0d9e2;
+            --shadow: 0 3px 12px rgba(22, 64, 150, 0.08);
+            --tran: all 0.3s ease;
+        }
+        .dark {
+            --bg-page: #121926;
+            --bg-card: #1a2332;
+            --bg-chart: #202c3f;
+            --gray-dark: #e9ecef;
+            --gray-mid: #b0bec5;
+            --border: #334155;
+        }
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+            background: var(--bg-page);
+            color: var(--gray-dark);
+            line-height: 1.8;
+            font-size: 16px;
+            transition: var(--tran);
+        }
+        /* 顶部导航 */
+        .top-nav {
+            width: 100%;
+            background: var(--main-blue);
+            padding: 14px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 99;
+        }
+        .nav-left span {
+            color: #fff;
+            font-size: 14px;
+            background: rgba(255,255,0.15);
+            padding: 4px 10px;
+            border-radius: 4px;
+        }
+        .nav-right button {
+            background: rgba(255,255,0.12);
+            border: 1px solid rgba(255,255,0.3);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-left: 12px;
+        }
+        /* 头部报告封面 */
+        .report-banner {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(150deg, #164096, #275bb8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            padding: 0 30px;
+            text-align: center;
+        }
+        .banner-title {
+            font-size: 40px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .banner-desc {
+            font-size: 16px;
+            opacity: 0.85;
+        }
+        /* 主体双栏容器 */
+        .wrap {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 40px;
+            padding: 40px 56px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+        /* 侧边固定目录 */
+        .sidebar {
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+            background: var(--bg-card);
+            padding: 28px;
+            box-shadow: var(--shadow);
+            border-radius: 12px;
+        }
+        .sidebar h4 {
+            font-size: 20px;
+            margin-bottom: 18px;
+            border-left: 4px solid var(--main-blue);
+            padding-left: 12px;
+            color: var(--gray-dark);
+        }
+        .toc-list {
+            list-style: none;
+        }
+        .toc-list li {
+            margin: 14px 0;
+        }
+        .toc-list a {
+            color: var(--gray-mid);
+            text-decoration: none;
+            font-size: 15px;
+            display: block;
+            padding: 8px 12px;
+            border-radius: 6px;
+            transition: var(--tran);
+        }
+        .toc-list a:hover, .toc-list a.active {
+            background: var(--light-blue);
+            color: var(--main-blue);
+        }
+        /* 正文区域 */
+        .article-box {
+            background: var(--bg-card);
+            padding: 48px 56px;
+            box-shadow: var(--shadow);
+            border-radius: 14px;
+            width: 100%;
+        }
+        .article-title {
+            font-size: 36px;
+            font-weight: 700;
+            line-height: 1.35;
+            color: var(--gray-dark);
+            margin-bottom: 28px;
+            border-left: 6px solid var(--main-blue);
+            padding-left: 18px;
+        }
+        .intro-block {
+            font-size: 18px;
+            color: var(--gray-mid);
+            padding-bottom: 36px;
+            margin-bottom: 36px;
+            border-bottom: 1px solid var(--border);
+        }
+        h2 {
+            font-size: 26px;
+            font-weight: 600;
+            margin: 56px 0 24px;
+            color: var(--gray-dark);
+            scroll-margin-top: 105px;
+        }
+        h3 {
+            font-size: 21px;
+            font-weight: 500;
+            margin: 36px 0 18px;
+            color: var(--gray-dark);
+            scroll-margin-top: 105px;
+        }
+        p {
+            margin-bottom: 22px;
+            text-align: justify;
+            font-size: 18px;
+            line-height: 1.85;
+        }
+        .data-high {
+            background: var(--light-blue);
+            color: var(--main-blue);
+            font-weight: 600;
+            padding: 4px 8px;
+            border-radius: 5px;
+        }
+        .tip-word {
+            position: relative;
+            cursor: help;
+            border-bottom: 1px dotted var(--gray-mid);
+        }
+        .tip-word .tip-text {
+            visibility: hidden;
+            position: absolute;
+            left: 0;
+            top: 140%;
+            width: 240px;
+            background: #1e293b;
+            color: #fff;
+            font-size: 13px;
+            padding: 11px;
+            border-radius: 6px;
+            opacity: 0;
+            transition: 0.2s;
+            z-index: 999;
+        }
+        .tip-word:hover .tip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+        .quote-card {
+            border-left: 5px solid var(--main-blue);
+            padding: 20px 24px;
+            background: var(--light-blue);
+            margin: 28px 0;
+            font-size: 18px;
+        }
+        /* 图表容器 限制宽度 */
+        .chart-wrap {
+            width: 100%;
+            margin: 32px 0;
+            padding: 24px;
+            background: var(--bg-chart);
+            border-radius: 12px;
+            position: relative;
+            transition: var(--tran);
+        }
+        .chart-wrap img {
+            width: 100%;
+            max-width: 820px;
+            height: auto;
+            border-radius: 8px;
+            display: block;
+            margin: 0 auto;
+            cursor: zoom-in;
+            loading: lazy;
+        }
+        .chart-desc {
+            text-align: center;
+            font-size: 15px;
+            color: var(--gray-mid);
+            margin-top: 16px;
+        }
+        .download-btn {
+            position: absolute;
+            right: 18px;
+            top: 18px;
+            background: var(--bg-card);
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            color: var(--gray-mid);
+            cursor: pointer;
+        }
+        .summary-ul {
+            padding-left: 28px;
+            margin: 20px 0 28px;
+        }
+        .summary-ul li {
+            margin-bottom: 14px;
+            line-height: 1.85;
+        }
+        .split-line {
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+        .footer-info {
+            margin-top: 72px;
+            padding-top: 28px;
+            border-top: 1px solid var(--border);
+            font-size: 15px;
+            color: var(--gray-mid);
+            line-height: 1.7;
+        }
+        .img-popup {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.88);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+        .img-popup.show {
+            display: flex;
+        }
+        .popup-close {
+            position: absolute;
+            top: 24px;
+            right: 40px;
+            color: #fff;
+            font-size: 36px;
+            cursor: pointer;
+        }
+        .popup-img {
+            max-width: 96%;
+            max-height: 92vh;
+        }
+        .back-top-btn {
+            position: fixed;
+            bottom: 48px;
+            right: 48px;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: var(--main-blue);
+            color: #fff;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--tran);
+        }
+        .back-top-btn.show {
+            opacity: 1;
+        }
+        /* 手机适配 */
+        @media screen and (max-width: 768px) {
+            .chart-wrap img {
+                max-width: 100%;
+            }
+        }
+
+        /* ========== 重点：打印专用样式（解决PDF错乱核心代码） ========== */
+        @media print {
+            /* 页面A4标准尺寸 */
+            @page {
+                size: A4;
+                margin: 2cm;
+                /* 禁止默认页眉页脚 */
+                @top-left { content: ""; }
+                @bottom-right { content: ""; }
+            }
+            /* 强制所有交互控件、侧边栏、顶部导航完全隐藏 */
+            .top-nav, .sidebar, .back-top-btn, .img-popup, .download-btn, .report-banner {
+                display: none !important;
+            }
+            /* 双栏布局改为单栏铺满A4 */
+            .wrap {
+                display: block !important;
+                padding: 0 !important;
+                max-width: 100% !important;
+            }
+            .article-box {
+                padding: 0 !important;
+                box-shadow: none !important;
+                background: #fff !important;
+            }
+            /* 颜色完整打印，保留高亮蓝色块 */
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            /* 图片、表格、段落不跨页拆分 */
+            .chart-wrap, .quote-card, h2, h3 {
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+            }
+            /* 每个大章节自动换一页 */
+            h2 {
+                break-before: page !important;
+                page-break-before: always !important;
+            }
+            /* 打印字体缩小适配纸张 */
+            body {
+                font-size: 14pt !important;
+                color: #000 !important;
+                background: #fff !important;
+            }
+            .article-title {
+                font-size: 28pt !important;
+            }
+            h2 {
+                font-size: 20pt !important;
+            }
+            h3 {
+                font-size: 16pt !important;
+            }
+            /* 图表容器背景白色，无边框阴影 */
+            .chart-wrap {
+                background: #fff !important;
+                box-shadow: none !important;
+                padding: 10px !important;
+            }
+            /* 图片宽度自适应A4 */
+            .chart-wrap img {
+                max-width: 16cm !important;
+            }
+            /* 去除分割线多余空白 */
+            .split-line {
+                margin: 20px 0 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="top-nav">
+        <div class="nav-left">
+            <span>职场量化数据分析报告</span>
+        </div>
+        <div class="nav-right">
+            <button class="btn-font" id="fontSwitch">字号调节</button>
+            <button class="btn-dark" id="darkSwitch"><i class="fa-solid fa-moon"></i> 夜间模式</button>
+        </div>
+    </header>
+
+    <section class="report-banner">
+        <div class="banner-text">
+            <h1 class="banner-title">AI时代的职场生存图鉴</h1>
+            <div class="banner-desc">基于全国500名从业者SPSS分层回归量化调研</div>
+        </div>
+    </section>
+
+    <div class="wrap">
+        <aside class="sidebar">
+            <h4>报告目录</h4>
+            <ul class="toc-list">
+                <li><a href="#part1" class="toc-link">一、浅层关联：AI熟练度与焦虑</a></li>
+                <li><a href="#part2" class="toc-link">二、行业差异：三类群体焦虑对比</a></li>
+                <li><a href="#part3" class="toc-link">三、分层回归：AI独立影响效应</a></li>
+                <li><a href="#part4" class="toc-link">四、数据总结与职场破局</a></li>
+            </ul>
+        </aside>
+
+        <main class="article-main">
+            <h1 class="article-title">AI时代的职场生存图鉴</h1>
+            <div class="intro-block">
+                <p>当生成式AI全面渗透办公场景，从文案撰写、数据处理到代码开发，机器工具持续挤压传统职场人的工作边界，“被AI替代”的焦虑正在不同行业、不同技能水平的从业者中蔓延。本次数据收集全国500名职场从业者样本，结合<span class="tip-word">SPSS统计学工具<span class="tip-text">专业统计分析软件，用于相关性、方差、回归建模计算</span></span>，从变量相关性、行业群体差异、分层回归净效应三个维度拆解AI工具与职场知识失业焦虑的内在关联，还原真实的职场生存现状。</p>
+            </div>
+
+            <h2 id="part1">一、浅层关联：用AI不等于不焦虑，熟练度才是情绪分水岭</h2>
+            <p>本次研究选取两个核心AI行为指标——个人AI操作主观熟练度、每周AI工具使用时长，分别与职场焦虑得分开展<span class="tip-word">皮尔逊相关性分析<span class="tip-text">衡量两个变量线性相关强弱，r为相关系数</span></span>，直观观察二者与焦虑情绪的线性关系。</p>
+
+            <div class="chart-wrap">
+                <button class="download-btn"><i class="fa-solid fa-download"></i> 保存图表</button>
+                <img src="table1.png" alt="表1 AI主观熟练度描述统计及相关矩阵" class="zoom-pic">
+                <div class="chart-desc">表 1 AI 主观熟练度与职场焦虑描述统计及皮尔逊相关矩阵</div>
+            </div>
+
+            <p>从基础描述数据来看，500名受访者AI熟练度平均分为3.09分（满分5分），整体仅达到基础日常使用水平；全员职场焦虑平均分51.66分（满分100分），过半从业者存在中度及以上AI替代恐慌，群体焦虑底色突出。</p>
+
+            <div class="chart-wrap">
+                <button class="download-btn"><i class="fa-solid fa-download"></i> 保存图表</button>
+                <img src="fig1.png" alt="图1 AI主观熟练度与职场焦虑散点拟合图" class="zoom-pic">
+                <div class="chart-desc">图 1 AI 主观熟练度与职场焦虑散点拟合图</div>
+            </div>
+
+            <div class="chart-wrap">
+                <button class="download-btn"><i class="fa-solid fa-download"></i> 保存图表</button>
+                <img src="table2.png" alt="表2 每周AI使用时长相关矩阵" class="zoom-pic">
+                <div class="chart-desc">表 2 每周 AI 使用时长与职场焦虑皮尔逊相关矩阵</div>
+            </div>
+
+            <div class="chart-wrap">
+                <button class="download-btn"><i class="fa-solid fa-download"></i> 保存图表</button>
+                <img src="fig2.png" alt="图2 每周AI使用时长散点拟合图" class="zoom-pic">
+                <div class="chart-desc">图 2 每周 AI 使用时长与职场焦虑散点拟合图（R² 线性 = 0.03）</div>
+            </div>
+
+            <p>相关性数据显示，每周AI使用时长与焦虑得分呈现显著弱负相关（r=<span class="data-high">-0.197</span>，p＜0.01），配套散点拟合图中下降趋势平缓，线性拟合R²仅0.03。这意味着单纯拉长AI使用时间，只能微弱降低焦虑，二者关联程度极低。不少职场人每天花费数小时操作AI工具，但仅停留在复制粘贴、简单提问的浅层使用，机械操作无法消解内心对岗位替代的不安。</p>
+            <p>与之形成对比的是AI主观熟练度，其与焦虑得分的相关系数r=<span class="data-high">-0.238</span>（p＜0.01），负相关强度明显高于使用时长。熟练度越高，职场失业焦虑越低，散点图下降斜率更明显。两组数据共同印证一个核心结论：使用AI的时长无法缓解焦虑，掌握AI的深度才是对冲恐慌的关键。仅仅堆砌使用时间只是被动应付工作，吃透工具、活用工具才能从根源减少自我怀疑。</p>
+
+            <div class="quote-card">
+                <strong>浅层相关核心结论：</strong>AI使用时长对焦虑几乎无缓解作用，AI操作熟练度才是降低失业恐慌的关键分水岭。
+            </div>
+
+            <h2 id="part2">二、行业差异：焦虑均值相差无几，但情绪分化天差地别</h2>
+            <p>我们将500名受访者划分为行政通用管理型、文科创意媒体型、IT技术研发型三大赛道，通过单因素方差分析与莱文方差齐性检验，探究不同行业人群的焦虑特征。</p>
+
+            <div class="chart-wrap">
+                <button class="download-btn"><i class="fa-solid fa-download"></i> 保存图表</button>
+                <img src="table3.png" alt="表3 分行业ANOVA汇总表" class="zoom-pic">
+                <div class="chart-desc">表 3 分行业焦虑描述统计、莱文方差齐性检验、ANOVA 及 LSD 多重比较汇总表</div>
+            </div>
+
+            <div class="chart-wrap">
+                <button class="download-btn"><i class="fa-solid fa-download"></i> 保存图表</button>
+                <img src="fig3.png" alt="图3 三类行业焦虑平均分对比折线图" class="zoom-pic">
+                <div class="chart-desc">图 3 三类行业职场焦虑平均分对比折线图</div>
+            </div>
+
+            <p>从平均焦虑分数来看，IT研发从业者均分52.09分，文创从业者51.57分，行政岗51.35分，三类群体分数差距极小，均值折线图几乎持平。方差分析结果F=0.151，p=0.860＞0.05，搭配LSD事后多重比较结果可见：任意两类行业之间，整体平均焦虑水平不存在统计学显著差异。行业赛道本身，并不会直接决定一个人的恐慌程度，行政、文创、技术从业者，整体焦虑底色趋于一致。</p>
+            <p>但莱文方差齐性检验给出了完全不同的结论，四种计算方式的显著性全部小于0.001，证明三组人群焦虑得分方差不齐，行业间的情绪波动稳定性存在巨大差距。分行业标准差数据清晰体现分化特征：行政岗焦虑标准差仅8.308，群体情绪波动平缓；文科创意媒体标准差10.675；而IT技术研发行业标准差高达16.452，是行政岗位的两倍。</p>
+            <p>同样是技术从业者，人群情绪呈现两极分化：一部分程序员借助AI完成重复性代码工作，大幅降低加班压力、提升工作效率，焦虑水平极低；另一部分底层技术从业者担忧基础编码工作被AI全面替代，长期深陷失业恐慌，高分焦虑人群大量存在。AI对技术行业的冲击并不统一，行业内部焦虑撕裂感远高于其他赛道。</p>
+
+            <h2 id="part3">三、深层逻辑：剥离个人背景，精通AI是降低焦虑的独立核心因素</h2>
+            <p>相关性仅能证明变量之间存在关联，无法排除工龄、薪资、学历等个人背景带来的干扰。为精准测算AI工具对焦虑的独立净影响，本次研究采用分层线性回归模型，分两层搭建预测模型。</p>
+
+            <h3>模型一：仅纳入人口统计控制变量</h3>
+            <div class="chart-wrap">
+                <button class="download-btn"><i class="fa-solid fa-download"></i> 保存图表</button>
+                <img src="table4.png" alt="表4 分层回归模型摘要表" class="zoom-pic">
+                <div class="chart-desc">表 4 分层回归变量录入信息与模型摘要汇总表</div>
+            </div>
+            <p>第一层模型仅放入工龄、月薪、学历三类基础变量，模型R²=0.068，F=9.036，p＜0.001。基础个人条件仅能解释6.8%的职场焦虑差异，解释力度偏弱。</p>
+            <p>其中工龄标准化系数β=-0.158（p＜0.001）、月薪β=-0.183（p＜0.001），二者均显著负向预测焦虑：从业年限越长、薪资收入越高的职场人，面对AI替代的恐慌天然更低。多年行业积累带来的不可替代性、更高收入带来的抗风险底气，能够小幅缓冲AI带来的情绪压力。</p>
+            <p>而本科、硕士学历人群与大专及以下群体相比，焦虑得分无显著差异（p＞0.05），学历高低无法有效抵御AI带来的知识焦虑，高学历不再是职场安全屏障。</p>
+
+            <h3>模型二：加入AI使用行为核心变量</h3>
+            <div class="chart-wrap">
+                <button class="download-btn"><i class="fa-solid fa-download"></i> 保存图表</button>
+                <img src="table5.png" alt="表5 回归系数ANOVA总表" class="zoom-pic">
+                <div class="chart-desc">表 5 分层回归 ANOVA 检验、未标准化 / 标准化回归系数总表</div>
+            </div>
+            <div class="chart-wrap">
+                <button class="download-btn"><i class="fa-solid fa-download"></i> 保存图表</button>
+                <img src="table6.png" alt="表6 共线性与残差统计表" class="zoom-pic">
+                <div class="chart-desc">表 6 自变量共线性诊断与残差统计表</div>
+            </div>
+
+            <p>在保留全部控制变量的基础上，新增每周AI使用时长、AI熟练度分层虚拟变量，模型整体R²提升至0.154，新增变量带来的R方变化ΔR²=0.086，F变化检验p＜0.001。这组关键数据证明：即便剔除工龄、薪资、学历的干扰，AI是影响当代职场焦虑不可忽视的独立变量。</p>
+            <p>模型德宾-沃森数值为2.022，无限接近2，残差不存在自相关；所有自变量容差均趋近于1，无严重多重共线性，回归结果稳定可信。</p>
+            <p>细分AI两类指标，二者对焦虑的作用完全割裂：每周AI使用时长未标准化系数B=-0.039，p=0.532＞0.05，不具备统计显著性。也就是说，抛开其他条件，单纯增加AI使用时长，完全无法改变自身焦虑水平。</p>
+            <p>以完全不会AI的“小白”为参照基准，只有达到精通专家层级的从业者，焦虑平均分相比小白直接降低6.52分（β=-0.189，p=0.023）。仅会基础操作、浅层使用AI，依旧会持续陷入内耗；只有深度精通AI，融合业务，才能跳出替代焦虑。</p>
+
+            <h2 id="part4">四、数据总结：当代职场的破局之路</h2>
+            <ul class="summary-ul">
+                <li>焦虑不存在绝对的行业壁垒，行政、文创、技术从业者整体平均恐慌水平接近，但IT行业内部焦虑两极分化最严重；</li>
+                <li>工龄、高薪、高学历仅能微弱缓冲AI焦虑，传统个人优势在AI冲击下大幅弱化；</li>
+                <li>区分焦虑高低的核心分水岭不是AI使用时长，而是AI驾驭深度；浅层使用无意义，精通工具才能实现情绪自救。</li>
+            </ul>
+
+            <div class="split-line"></div>
+            <p>当下多数职场人陷入误区：盲目跟风使用各类AI工具，认为只要多操作就能跟上时代，结果反而在重复机械操作中加剧自我否定。本次500份样本的数据给出明确答案：AI不是竞争对手，而是职业放大器。与其花费大量时间浅层堆砌工具使用时长，不如沉下心深耕AI专业能力，把工具转化为自身不可替代的职场竞争力，才能在AI浪潮中摆脱替代焦虑，站稳职场立足之地。</p>
+
+            <div class="footer-note">
+                <p><strong>调研说明：</strong>样本全国500名在职从业者，采用SPSS完成相关性、单因素方差、分层回归分析，数据仅反映样本客观规律。</p>
+                <p>页面功能：点击图表全屏放大；顶部切换字号/夜间模式；图表右键可保存图片。</p>
+            </div>
+        </main>
+    </div>
+
+    <div class="img-popup" id="imgPop">
+        <span class="popup-close">&times;</span>
+        <img src="" class="modal-img" id="popImg">
+    </div>
+    <button class="back-top-btn" id="backTop"><i class="fa-solid fa-arrow-up"></i></button>
+    <script>
+        const pop = document.getElementById('imgPop');
+        const popImg = document.getElementById('popImg');
+        const closePop = document.querySelector('.popup-close');
+        const zoomImgs = document.querySelectorAll('.zoom-pic');
+        zoomImgs.forEach(img=>{
+            img.onclick = ()=>{
+                pop.classList.add('show');
+                popImg.src = img.src;
+            }
+        })
+        closePop.onclick = ()=> pop.classList.remove('show');
+        pop.onclick = e=>{if(e.target === pop) pop.classList.remove('show');}
+        const backTop = document.getElementById('backTop');
+        window.addEventListener('scroll',()=>{
+            if(window.scrollY>400) backTop.classList.add('show');
+            else backTop.classList.remove('show');
+        })
+        backTop.onclick = ()=> window.scrollTo({top:0,behavior:'smooth'});
+        const tocLinks = document.querySelectorAll('.toc-link');
+        const sections = document.querySelectorAll('h2[id]');
+        window.addEventListener('scroll',()=>{
+            let curId = "";
+            sections.forEach(s=>{
+                if(window.scrollY >= s.offsetTop - 110) curId = s.id;
+            })
+            tocLinks.forEach(link=>{
+                link.classList.remove('active');
+                if(link.getAttribute('href').slice(1) === curId) link.classList.add('active');
+            })
+        })
+        tocLinks.forEach(link=>{
+            link.onclick = (e)=>{
+                e.preventDefault();
+                document.querySelector(link.getAttribute('href')).scrollIntoView({behavior:'smooth'});
+            }
+        })
+        const darkBtn = document.getElementById('darkSwitch');
+        darkBtn.onclick = ()=>{
+            document.body.classList.toggle('dark');
+            const icon = darkBtn.querySelector('i');
+            if(document.body.classList.contains('dark')){
+                icon.classList.replace('fa-moon','fa-sun');
+                darkBtn.innerHTML = '<i class="fa-solid fa-sun"></i> 日间模式';
+            }else{
+                icon.classList.replace('fa-sun','fa-moon');
+                darkBtn.innerHTML = '<i class="fa-solid fa-moon"></i> 夜间模式';
+            }
+        }
+        const fontBtn = document.getElementById('fontToggle');
+        let level = 1;
+        fontBtn.onclick = ()=>{
+            level = (level+1)%3;
+            if(level===0) document.body.style.fontSize = "15px";
+            if(level===1) document.body.style.fontSize = "16px";
+            if(level===2) document.body.style.fontSize = "18px";
+        }
+        document.querySelectorAll('.download-btn').forEach(btn=>{
+            btn.onclick = ()=> alert("请右键图片另存为保存");
+        })
+    </script>
+</body>
+</html>
